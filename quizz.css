@@ -22,7 +22,11 @@ html[lang="ar"] .ld p,
 html[lang="ar"] .brand b,
 html[lang="ar"] .qz-q{font-family:var(--display)}
 
-html[lang="ar"] .hero h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.18;letter-spacing:0}
+html[lang="ar"] .hero h1{font-size:clamp(2.2rem,5.6vw,4.4rem);line-height:1.6;letter-spacing:0;text-shadow:0 4px 40px rgba(0,0,0,.55)}
+html[lang="ar"] .hero h1 em{display:inline-block;padding-bottom:.08em}
+html[lang="ar"] .hero .lede{margin-top:2px}
+html[lang="ar"] .nav{gap:10px}
+html[lang="ar"] .nav a{padding:9px 8px;font-size:.82rem}
 html[lang="ar"] .hero .lede{max-width:52ch;line-height:1.95}
 html[lang="ar"] .plate{text-align:right}
 html[lang="ar"] .plate p{line-height:2}
