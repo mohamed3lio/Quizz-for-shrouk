@@ -109,7 +109,7 @@
     var q = state.order[state.i];
     state.answered = false;
     elQ.textContent = q.q;
-    elProg.textContent = ar(state.i + 1) + ' / ' + ar(state.order.length);
+    elProg.textContent = 'سؤال ' + ar(state.i + 1) + ' من ' + ar(state.order.length);
     elFill.style.width = (state.i / state.order.length * 100) + '%';
     elFb.textContent = '';
     elFb.className = 'qz-fb';
