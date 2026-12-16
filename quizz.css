@@ -23,7 +23,7 @@ html[lang="ar"] .brand b,
 html[lang="ar"] .qz-q{font-family:var(--display)}
 
 html[lang="ar"] .hero h1{font-size:clamp(2.2rem,5.6vw,4.4rem);line-height:1.6;letter-spacing:0;text-shadow:0 4px 40px rgba(0,0,0,.55)}
-html[lang="ar"] .hero h1 em{display:inline;padding:0;font-style:normal;font-size:1em;vertical-align:baseline;line-height:inherit}
+html[lang="ar"] .hero h1 em{display:block;padding:0;margin-top:.05em;font-style:normal;font-size:.94em;line-height:1.45;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--amber-soft);text-shadow:0 6px 34px rgba(0,0,0,.55)}
 html[lang="ar"] .hero .lede{margin-top:2px}
 html[lang="ar"] .nav{gap:10px}
 html[lang="ar"] .nav a{padding:9px 8px;font-size:.82rem}
