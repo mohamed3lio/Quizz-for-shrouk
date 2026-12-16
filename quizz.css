@@ -140,7 +140,10 @@ html[lang="ar"] .foot{font-size:.78rem;line-height:1.9}
 
 @media (max-width:640px){
   .qz{padding:0}
-  .qz-card{width:100%;max-height:100dvh;height:100dvh;border-radius:0;border:0}
+  .qz-card{width:100%;max-height:100dvh;height:auto;border-radius:0;border:0;margin:auto}
+  .qz{place-items:center}
+  .qz-body{justify-content:center}
+  .qz-foot{border-top:1px solid var(--line-soft)}
   .qz-body{padding:16px 16px 6px}
   .qz-q{font-size:1.16rem;line-height:1.8}
   .qz-opt{padding:13px 14px;font-size:.96rem}
