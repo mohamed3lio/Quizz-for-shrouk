@@ -168,3 +168,11 @@ html[lang="ar"] .foot{font-size:.78rem;line-height:1.9}
   .qz-opts.tf{grid-template-columns:1fr 1fr}
   .qz-opt.tfbtn{padding:16px 10px;font-size:.98rem}
 }
+
+/* ---------- mixed Arabic/English inside the quiz ---------- */
+.qz-q{font-family:var(--ui);font-weight:600;unicode-bidi:plaintext;text-align:start}
+.qz-opt .t{unicode-bidi:plaintext;text-align:start}
+.qz-opt .k{unicode-bidi:isolate}
+.qz-meta span:last-child{unicode-bidi:isolate;direction:ltr}
+.qz-fb,.qz-fb b,.qz-w p,.qz-model .ans{unicode-bidi:plaintext}
+.qz-w .mine,.qz-w .right{text-align:start}
