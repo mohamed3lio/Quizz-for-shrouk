@@ -72,7 +72,9 @@
 
   /* ---------- figure ---------- */
   function figure(q) {
+    var icon = q.kind === 'icon';
     elFig.innerHTML = '';
+    elFig.className = 'qz-fig' + (icon ? ' icon' : '');
     elFig.hidden = !q.img;
     if (!q.img) return;
     var a = document.createElement('a');
@@ -80,14 +82,14 @@
     a.href = IMG + q.img;
     a.target = '_blank';
     a.rel = 'noopener';
-    a.setAttribute('aria-label', 'افتح الرسمة بحجم أكبر');
+    a.setAttribute('aria-label', icon ? 'افتح أيقونة الأمر بحجم أكبر' : 'افتح الرسمة بحجم أكبر');
     var im = document.createElement('img');
     im.src = IMG + q.img;
-    im.alt = 'رسمة السؤال';
+    im.alt = icon ? 'أيقونة أمر في سوليد وركس' : 'رسمة السؤال';
     im.loading = 'lazy';
     a.appendChild(im);
     elFig.appendChild(a);
-    elFig.appendChild(mk('span', 'qz-fighint', 'دوس على الرسمة تفتحها أكبر'));
+    elFig.appendChild(mk('span', 'qz-fighint', icon ? 'دوس على الأيقونة تفتحها أكبر' : 'دوس على الرسمة تفتحها أكبر'));
   }
 
   /* ---------- open / close ---------- */

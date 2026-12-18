@@ -3,7 +3,7 @@
    الأسئلة من صور الرسومات اللي بعتها صاحب الموقع (مختبر CAD)،
    وتلات أنواع أسئلة:
      steps  أقل عدد أوامر من تاب Features لبناء الجزء + الأوامر بالترتيب
-     cmd    صورة أمر / ميزة في سوليد وركس: بيعمل إيه وإمتى تستخدمه
+     cmd    أيقونة أمر واحد في سوليد وركس: اسم الأمر إيه + سطر بيقول بيعمل إيه
      asm    تجميعة: تبدأ من أنهي جزء وليه
    قاعدة العدّ: الخطوة = أمر واحد في تاب Features. كل اللي بيترسم جوه
    السكتش (خطوط، دواير، Slots، Sketch Pattern، Sketch Fillet، أبعاد،
@@ -13,7 +13,7 @@ window.CAD_DATA = {
   title: 'مختبر كاد',
   sets: [
     { id: 'steps', name: 'أوامر الرسم (Features)', sub: '١٤ سؤال' },
-    { id: 'cmd', name: 'أوامر سوليد وركس', sub: '١٢ سؤال' },
+    { id: 'cmd', name: 'أوامر سوليد وركس', sub: '١٨ سؤال · اعرف الأمر من أيقونته' },
     { id: 'asm', name: 'التجميع (Assembly)', sub: 'سؤالين' },
     { id: 'tf', name: 'صح / غلط', sub: '٥ جمل' }
   ],
@@ -174,180 +174,313 @@ window.CAD_DATA = {
       why: "أمر واحد: بروفايل مستطيل مقطوع منه التجويف Ø40 وبزوايا مشطوفة 1×45°، وبعده Revolved Boss/Base 360°.\nولو الشامفرز اتعملت Chamfer feature بعد الدوران يبقى ٢ (والـ Chamfer أمر واحد للحواف الأربعة). فالأقل فعلًا أمر واحد.",
     },
 
-    /* ================= أوامر سوليد وركس ================= */
+    /* ================= أوامر سوليد وركس: اعرف الأمر من أيقونته ================= */
     {
       id: 'c1',
       set: 'cmd',
       type: 'mcq',
+      kind: 'icon',
       n: 1,
-      img: 'sw-features.jpg',
-      q: 'الصورة دي من قائمة Features في مساعدة سوليد وركس. إيه الأمر اللي بيلف بروفايل (sketch) حوالي محور عشان يعمل مجسم؟',
-      opts: ['Extruded Boss/Base', 'Revolved Boss/Base', 'Swept Boss/Base', 'Lofted Boss/Base'],
-      a: 1,
-      why: 'Revolved Boss/Base بيلف البروفايل حوالي Centerline أو محور أو حرف، والزاوية الافتراضية 360°. شرطين: البروفايل ما يعديش محور الدوران، ويكون فيه محور (Centerline في السكتش أو محور مرجعي).'
+      img: 'cmd-01.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
+      opts: [
+        'Extruded Boss/Base',
+        'Extruded Cut',
+        'Revolved Boss/Base',
+        'Lofted Boss/Base'
+      ],
+      a: 0,
+      why: 'Extruded Boss/Base بتسحب سكتش مقفول لمسافة في اتجاه واحد وتضيف مادة — أول أمر في أي جزء.'
     },
     {
       id: 'c2',
       set: 'cmd',
       type: 'mcq',
+      kind: 'icon',
       n: 2,
-      img: 'sw-features.jpg',
-      q: 'إيه الفرق الأساسي بين Swept Boss/Base و Lofted Boss/Base؟',
+      img: 'cmd-02.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
       opts: [
-        'Swept بيمشي بروفايل واحد على مسار، Loft بينعمم بين بروفايلين أو أكتر',
-        'Swept بيشتغل على الأسطح بس، وLoft على المجسمات',
-        'الاتنين نفس الحاجة، الفرق في عدد النسخ',
-        'Loft بيعمل دوران، وSwept بيعمل بثق'
+        'Extruded Boss/Base',
+        'Revolved Boss/Base',
+        'Revolved Cut',
+        'Swept Boss/Base'
       ],
-      a: 0,
-      why: 'Swept: بروفايل واحد + مسار (Path) بيمشي عليه، وممكن تضيف Guide Curves وتويست. Loft: بينعمم (blend) بين بروفايلين أو أكتر في مستويات مختلفة، وممكن تستخدم Centerline أو Guide Curves تتحكم في الشكل. كل واحد فيهم ليه نسخة Cut كمان: Swept Cut وLofted Cut.'
+      a: 1,
+      why: 'Revolved Boss/Base بتلف بروفايل حوالي Centerline أو محور (٣٦٠° افتراضي) وتضيف مادة.'
     },
     {
       id: 'c3',
       set: 'cmd',
       type: 'mcq',
+      kind: 'icon',
       n: 3,
-      img: 'geneva-drawing.jpg',
-      q: 'بعد ما ترسم فتحة واحدة في قرص الـ Geneva، إيه الأمر اللي يعمل الخمس فتحات؟',
-      opts: ['Linear Pattern', 'Circular Pattern', 'Mirror Entities', 'Offset Entities'],
-      a: 1,
-      why: 'Circular Pattern بيلف النسخ حوالين محور (أو نقطة في الـ Sketch) بزاوية متساوية — ٥ نسخ بزاوية 72°. Linear Pattern بيمشي في اتجاه واحد أو اتجاهين، والـ Mirror بينسخ في اتجاه واحد بس، والـ Offset بينسخ بمسافة ثابتة مش بزاوية.'
+      img: 'cmd-03.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
+      opts: [
+        'Lofted Boss/Base',
+        'Revolved Boss/Base',
+        'Swept Boss/Base',
+        'Extruded Boss/Base'
+      ],
+      a: 2,
+      why: 'Swept Boss/Base بتمشي بروفايل واحد على مسار (Path) — زي المواسير والياي.'
     },
     {
       id: 'c4',
       set: 'cmd',
       type: 'mcq',
+      kind: 'icon',
       n: 4,
-      img: 'ratchet-wheel.jpg',
-      q: 'بعد ما ترسم سن واحد في ترس السقاطة، إيه الأمر اللي يعمل باقي الأسنان حوالين الترس؟',
-      opts: ['Linear Pattern', 'Circular Pattern', 'Sketch Driven Pattern', 'Curve Driven Pattern'],
-      a: 1,
-      why: 'Circular Pattern (في الـ Sketch أو كـ Feature) بيلف السن حوالين مركز الترس بعدد الأسنان. Sketch Driven Pattern بياخد نقاط من سكتش تاني، والـ Curve Driven بيمشي على منحنى — مش مناسبين لترس.'
+      img: 'cmd-04.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
+      opts: [
+        'Boundary Boss/Base',
+        'Swept Boss/Base',
+        'Extruded Boss/Base',
+        'Lofted Boss/Base'
+      ],
+      a: 3,
+      why: 'Lofted Boss/Base بتنعمم بين بروفايلين أو أكتر في مستويات مختلفة — زي القمع والمخروط.'
     },
     {
       id: 'c5',
       set: 'cmd',
       type: 'mcq',
+      kind: 'icon',
       n: 5,
-      img: 'wheel.jpg',
-      q: 'مجرى الـ V اللي بزاوية 45° على وش العجلة. بعد ما تعمل جسم العجلة، إيه الأمر الأنسب يعمل المجرى ده في خطوة واحدة؟',
-      opts: ['Extruded Cut', 'Revolved Cut', 'Swept Cut', 'Hole Wizard'],
-      a: 1,
-      why: 'Revolved Cut: ترسم نص مقطع الـ V في تاب Sketch (خطين بزاوية 45° + Centerline على محور العجلة)، وتلفهم 360°، فالمجرى بيلف حوالين العجلة كلها في أمر واحد. Extruded Cut بيمشي في اتجاه واحد ومش هيعمل مجرى دائري حوالين المحيط.'
+      img: 'cmd-05.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
+      opts: [
+        'Boundary Boss/Base',
+        'Lofted Boss/Base',
+        'Thicken',
+        'Extruded Boss/Base'
+      ],
+      a: 0,
+      why: 'Boundary Boss/Base بتعمل جسم من منحنيات في اتجاهين (Direction 1 و Direction 2) — تحكم أدق من الـ Loft.'
     },
     {
       id: 'c6',
       set: 'cmd',
       type: 'mcq',
+      kind: 'icon',
       n: 6,
-      img: 'threaded-shaft.jpg',
-      q: 'السنّة على العمود (0.375-16 UNC، والـ Pitch = 1/16). إزاي بتتعمل في سوليد وركس؟',
+      img: 'cmd-06.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
       opts: [
-        'Extruded Cut على شكل مثلث',
-        'Swept Cut لبروفايل السن على Helix، أو أمر Thread الجاهز',
-        'Lofted Boss بين دايرتين',
-        'Wrap لسكتش السن على العمود'
+        'Extruded Boss/Base',
+        'Extruded Cut',
+        'Revolved Cut',
+        'Hole Wizard'
       ],
       a: 1,
-      why: 'الطريقة: Helix (أو Spiral) بقطر العمود والـ Pitch (1/16 = 0.0625 بوصة)، وبعدين Swept Cut ببروفايل المثلث (زاوية 60°، ارتفاع H = 0.0541266) بيمشي على الـ Helix. فيه كمان أمر Thread في Features بيعمل سنّة قياسية من غير ما ترسم Helix ولا بروفايل، بس Swept Cut هو اللي بتتعلمه في المعمل.'
+      why: 'Extruded Cut بتشيل مادة: بتسحب سكتش مقفول جوه الجسم لمسافة تعمل فتحة أو تجويف.'
     },
     {
       id: 'c7',
       set: 'cmd',
       type: 'mcq',
+      kind: 'icon',
       n: 7,
-      img: 'cover-plate-drawing.jpg',
-      q: 'الرسمة فيها 8×R0.15 و 6×R0.06. إيه أسرع طريقة تعمل الأركان دي كلها؟',
+      img: 'cmd-07.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
       opts: [
-        'Sketch Fillet مرة واحدة وتختار كل الأركان',
-        'Circle + Trim لكل ركن',
-        'Sketch Chamfer وبعدين Fillet',
-        'Offset Entities'
+        'Revolved Boss/Base',
+        'Extruded Cut',
+        'Revolved Cut',
+        'Swept Cut'
       ],
-      a: 0,
-      why: 'Sketch Fillet بيقبل تختار أكتر من ركن (أو أكتر من تقاطع) قبل ما تدوس ✓، فالثمانية R0.15 يبقوا أمر واحد، والستة R0.06 أمر تاني. لو الأركان على مجسم مش على سكتش، بتستخدم Fillet Feature.'
+      a: 2,
+      why: 'Revolved Cut بتلف بروفايل مقطوع حوالي محور عشان تشيل حلقة أو مجرى حوالين الجسم.'
     },
     {
       id: 'c8',
       set: 'cmd',
       type: 'mcq',
+      kind: 'icon',
       n: 8,
-      img: 'support.jpg',
-      q: 'الحرف المايل 45° في الشكل الأمامي للـ support. إزاي ترسمه في تاب Sketch؟',
+      img: 'cmd-08.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
       opts: [
-        'Line بزاوية 45° من نقطة معروفة + Trim للجزء الزيادة',
-        'Sketch Chamfer بزاوية 45°',
-        'Rotate Entities',
-        'Extruded Cut'
+        'Simple Hole',
+        'Extruded Cut',
+        'Shell',
+        'Hole Wizard'
       ],
-      a: 0,
-      why: 'الميل هنا طويل ومحدد بزاوية 45° من نقطة معينة، مش شطف صغير عند ركن بمسافة. الطريقة الصح: Line من النقطة اللي في الرسمة بزاوية 45° (وبعدين Smart Dimension بزاوية أو Slope)، وبعدين Trim للجزء اللي بره. Sketch Chamfer بيعمل شطف بمسافة وزاوية عند ركن — مش هيوصلك لنفس الشكل.'
+      a: 3,
+      why: 'Hole Wizard بتعمل فتحات قياسية (Counterbore، Countersink، Thread) باختيار المقاس من الجداول بدل ما ترسمها.'
     },
     {
       id: 'c9',
       set: 'cmd',
       type: 'mcq',
+      kind: 'icon',
       n: 9,
-      img: 'bracket-block-drawing.jpg',
-      q: 'البلوك ده فيه تجويف على شكل نجمة بجدران مايلة. إيه الأمر الأنسب يعمله؟',
+      img: 'cmd-09.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
       opts: [
-        'Extruded Cut من سكتش النجمة مع Draft',
+        'Fillet',
+        'Chamfer',
         'Shell',
-        'Wrap',
-        'Boundary Boss/Base'
+        'Draft'
       ],
       a: 0,
-      why: 'Extruded Cut من سكتش النجمة على وش البلوك، ومعاه Draft angle عشان الجدران تطلع مايلة زي الرسمة. لو الميل كبير ومتغير على الارتفاع، البديل Lofted Cut بين بروفايل النجمة تحت وفوق. Shell بيعمل تجويف بسماكة ثابتة، وWrap بيلف سكتش على سطح منحني.'
+      why: 'Fillet بتدوّر حرف أو ركن بنصف قطر R — عشان تقلل التركيز وتخلي الشكل ينفع يتصب.'
     },
     {
       id: 'c10',
       set: 'cmd',
       type: 'mcq',
+      kind: 'icon',
       n: 10,
-      img: 'sw-features.jpg',
-      q: 'أمر Suppress بيعمل إيه؟',
+      img: 'cmd-10.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
       opts: [
-        'بيمسح الميزة من الملف خلاص',
-        'بيوقف الميزة مؤقتًا: بتختفي من الجسم والشجرة بتبقى رمادية، وترجّعها بـ Unsuppress',
-        'بيقفل الـ sketch بتاع الميزة',
-        'بيحول الميزة لسطح'
+        'Fillet',
+        'Chamfer',
+        'Draft',
+        'Rib'
       ],
       a: 1,
-      why: 'Suppress بيعطّل الميزة من غير حذف، ودي طريقة تشوف بيها الشكل من غير حاجة معينة أو تسرّع الملف. Unsuppress with Dependents بيرجّع الميزة مع كل الميزات اللي متبنية عليها. الحذف حاجة تانية خالص (Delete).'
+      why: 'Chamfer بتشطف الحرف بمسافة وزاوية (٤٥°×1 مثلاً) — أرخص وأسرع من الـ Fillet.'
     },
     {
       id: 'c11',
       set: 'cmd',
       type: 'mcq',
+      kind: 'icon',
       n: 11,
-      img: 'sw-features.jpg',
-      q: 'Instant3D بيفيدك في إيه؟',
+      img: 'cmd-11.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
       opts: [
-        'بتسحب الوش أو المقاس في الشاشة والمجسم يتغير على طول من غير ما تفتح Sketch',
-        'بيحول المجسم لسطح',
-        'بيعمل تجميعة (Assembly) بسرعة',
-        'بيصدر الملف PDF'
+        'Fillet',
+        'Chamfer',
+        'Shell',
+        'Thicken'
       ],
-      a: 0,
-      why: 'Instant3D بيخليك تسحب وش أو حرف أو مقاس في منطقة الرسم، وتعدل الأبعاد بمسطرة على الشاشة، وكمان تسحب سكتش موجود ليعمل Extrude. مفيد في التعديل السريع، بس مش بديل عن الأبعاد والعلاقات لو عايز موديل مضبوط.'
+      a: 2,
+      why: 'Shell بتفرّغ الجسم من جوه وتخلي له سماكة حيطة ثابتة — زي علبة بلاستيك.'
     },
     {
       id: 'c12',
       set: 'cmd',
       type: 'mcq',
+      kind: 'icon',
       n: 12,
-      img: 'transition-pipe.jpg',
-      q: 'الماسورة المنحنية دي (transition pipe). إيه الأنسب لعملها مجسم واحد؟',
+      img: 'cmd-12.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
       opts: [
-        'Swept Boss/Base: بروفايل دايرة + مسار على شكل القوس',
-        'Lofted Boss/Base بين ٣ بروفايلات',
-        'Extruded Boss/Base',
-        'Revolved Boss/Base'
+        'Chamfer',
+        'Rib',
+        'Shell',
+        'Draft'
+      ],
+      a: 3,
+      why: 'Draft بتعمل ميل على وش عشان الجزء يطلع من الإسطمبة بسهولة.'
+    },
+    {
+      id: 'c13',
+      set: 'cmd',
+      type: 'mcq',
+      kind: 'icon',
+      n: 13,
+      img: 'cmd-13.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
+      opts: [
+        'Rib',
+        'Draft',
+        'Fillet',
+        'Extruded Boss/Base'
       ],
       a: 0,
-      why: 'Swept Boss/Base: بروفايل الدايرة على طرف، والمسار (Path) قوس بـ R3.50، فالماسورة تطلع في أمر واحد، وتقدر تضيف Guide Curves لو القطر بيتغير. Loft ممكن بس محتاج بروفايلات كتير على طول المسار، وRevolved بيلف حوالين محور ومش هيعمل كوع.'
+      why: 'Rib بتضيف حيطة رفيعة بتدعّم بين وشين — من غير Extrude لوحدها.'
     },
-
+    {
+      id: 'c14',
+      set: 'cmd',
+      type: 'mcq',
+      kind: 'icon',
+      n: 14,
+      img: 'cmd-14.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
+      opts: [
+        'Circular Pattern',
+        'Linear Pattern',
+        'Mirror',
+        'Sketch Driven Pattern'
+      ],
+      a: 1,
+      why: 'Linear Pattern بتكرر الميزة في اتجاه واحد أو اتجاهين بعدد ومسافة ثابتين.'
+    },
+    {
+      id: 'c15',
+      set: 'cmd',
+      type: 'mcq',
+      kind: 'icon',
+      n: 15,
+      img: 'cmd-15.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
+      opts: [
+        'Linear Pattern',
+        'Mirror',
+        'Circular Pattern',
+        'Curve Driven Pattern'
+      ],
+      a: 2,
+      why: 'Circular Pattern بتكرر الميزة حوالين محور بزاوية متساوية — زي أسنان الترس وفتحات الفلانشة.'
+    },
+    {
+      id: 'c16',
+      set: 'cmd',
+      type: 'mcq',
+      kind: 'icon',
+      n: 16,
+      img: 'cmd-16.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
+      opts: [
+        'Linear Pattern',
+        'Circular Pattern',
+        'Boundary Boss/Base',
+        'Mirror'
+      ],
+      a: 3,
+      why: 'Mirror بتاخد ميزة موجودة وتنسخها على الجنب التاني من مستوى أو وش مستوي.'
+    },
+    {
+      id: 'c17',
+      set: 'cmd',
+      type: 'mcq',
+      kind: 'icon',
+      n: 17,
+      img: 'cmd-17.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
+      opts: [
+        'Wrap',
+        'Thicken',
+        'Shell',
+        'Draft'
+      ],
+      a: 0,
+      why: 'Wrap بتلف سكتش على سطح منحني: تلزقه أو تحفره أو تسطّره على الوش.'
+    },
+    {
+      id: 'c18',
+      set: 'cmd',
+      type: 'mcq',
+      kind: 'icon',
+      n: 18,
+      img: 'cmd-18.png',
+      q: 'الأيقونة دي من تاب Features في سوليد وركس. اسم الأمر إيه؟',
+      opts: [
+        'Wrap',
+        'Thicken',
+        'Shell',
+        'Extruded Boss/Base'
+      ],
+      a: 1,
+      why: 'Thicken بتحوّل سطح (Surface) لجسم صلب بسمك ثابت — بعد Boundary أو Lofted Surface.'
+    },
     /* ================= التجميع ================= */
     {
       id: 'a1',

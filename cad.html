@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Quizz for shrouk · مختبر كاد</title>
-<meta name="description" content="مراجعة مختبر كاد: أقل عدد أوامر من تاب Features لبناء كل جزء، وأوامر سوليد وركس بيعمل إيه وإمتى تستخدمه، وتجميعات تبدأ من أنهي جزء. تصحيح فوري بعد كل سؤال.">
+<meta name="description" content="مراجعة مختبر كاد: أقل عدد أوامر من تاب Features لبناء كل جزء، وأيقونة أمر سوليد وركس تسألك اسم الأمر إيه وبيعمل إيه، وتجميعات تبدأ من أنهي جزء. تصحيح فوري بعد كل سؤال.">
 <!--
   Lantern River Template
   https://templatemo.com/tm-634-lantern-river
@@ -68,6 +68,11 @@
     border-radius:14px;overflow:hidden;border:1px solid var(--line-soft);
     background:#EDEDED;box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
   .qz-fig img{display:block;width:auto;max-width:100%;max-height:40vh;object-fit:contain}
+  /* سؤال أيقونة الأمر: أيقونة واحدة على خلفية محايدة */
+  .qz-fig.icon .qz-figa{background:#FFF;border-radius:20px;padding:12px;
+    border-color:rgba(255,255,255,.12);box-shadow:0 16px 36px -22px rgba(0,0,0,.95)}
+  .qz-fig.icon img{width:min(42vw,132px);max-width:none;max-height:none;height:auto}
+  .qz-fig.icon .qz-fighint{margin-top:10px}
   .qz-fighint{display:block;text-align:center;font-size:.72rem;color:var(--faint);margin-top:8px}
   .qz-wfig img{width:auto;max-width:100%;max-height:200px;border-radius:10px;background:#EDEDED;margin-top:4px}
   .qz-fb .why{display:block;white-space:pre-line;margin-top:12px;padding:12px 14px;border-radius:12px;
@@ -100,7 +105,7 @@
   <section class="cad-hero">
     <p class="tag">مختبر كاد · بنك أسئلة</p>
     <h1>ابنها في <em>أقل أوامر.</em></h1>
-    <p class="lede">٣٣ سؤال على رسومات المعمل: كل رسمة بنسألك إيه أقل عدد أوامر من تاب <b>Features</b> تبنيه بيهم وإيه هما الأوامر بالترتيب، ونوع تاني على صور أوامر سوليد وركس: الأمر بيعمل إيه وإمتى تستخدمه، ونوع تالت على التجميعات: تبدأ من أنهي جزء وليه.</p>
+    <p class="lede">٣٩ سؤال على رسومات المعمل: كل رسمة بنسألك إيه أقل عدد أوامر من تاب <b>Features</b> تبنيه بيهم وإيه هما الأوامر بالترتيب، ونوع تاني على أيقونات سوليد وركس: بنعرض لك أيقونة أمر واحد وتسألك اسمه إيه، وبعد الإجابة تعرف هو بيعمل إيه، ونوع تالت على التجميعات: تبدأ من أنهي جزء وليه.</p>
   </section>
 
   <nav class="subjects" aria-label="المواد">
@@ -111,13 +116,13 @@
   <section id="sets" aria-label="أجزاء مختبر كاد">
     <div class="set-grid">
       <button class="set-card all" type="button" data-mode="all">
-        <i></i><b>كل الأسئلة</b><small>٣٣ سؤال · كل الأجزاء</small>
+        <i></i><b>كل الأسئلة</b><small>٣٩ سؤال · كل الأجزاء</small>
       </button>
       <button class="set-card" type="button" data-mode="set" data-set="steps">
         <i></i><b>أوامر الرسم (Features)</b><small>١٤ سؤال · أقل عدد أوامر</small>
       </button>
       <button class="set-card" type="button" data-mode="set" data-set="cmd">
-        <i></i><b>أوامر سوليد وركس</b><small>١٢ سؤال · الأمر ووظيفته</small>
+        <i></i><b>أوامر سوليد وركس</b><small>١٨ سؤال · اعرف الأمر من أيقونته</small>
       </button>
       <button class="set-card" type="button" data-mode="set" data-set="asm">
         <i></i><b>التجميع (Assembly)</b><small>سؤالين · تبدأ من أنهي جزء</small>
@@ -184,7 +189,7 @@
   </div>
 </div>
 
-<script src="cad-data.js?v=2"></script>
-<script src="cad.js?v=2"></script>
+<script src="cad-data.js?v=3"></script>
+<script src="cad.js?v=3"></script>
 </body>
 </html>
