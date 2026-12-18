@@ -19,7 +19,9 @@
   /* ===== مختبر كاد: نفس لغة التصميم، صفحة مادة تانية ===== */
   .cad-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
     background:radial-gradient(120% 70% at 50% 12%, #2B2523 0%, #0C2026 42%, #050E14 100%)}
-  .cad-wrap{position:relative;z-index:2;width:min(900px,100%);margin:0 auto;
+  /* القالب بيخلي main غير قابل للنقر (pointer-events:none) وبيعيد التفعيل للعناصر اللي بيحددها،
+     فلازم نرجّع التفعيل هنا عشان كروت الأقسام والأزرار تشتغل بالضغط الحقيقي */
+  .cad-wrap{position:relative;z-index:2;pointer-events:auto;width:min(900px,100%);margin:0 auto;
     padding:calc(var(--bar) + 26px) clamp(16px,4vw,28px) 40px}
   .cad-hero{text-align:right;margin-bottom:26px}
   .cad-hero h1{font-family:var(--display);font-weight:400;color:var(--moon);
