@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Quizz for shrouk · مختبر كاد</title>
+<meta name="description" content="مراجعة مختبر كاد: أقل عدد خطوات لرسم كل شكل في تاب Sketch، وأوامر سوليد وركس بيعمل إيه وإمتى تستخدمه. تصحيح فوري بعد كل سؤال.">
+<!--
+  Lantern River Template
+  https://templatemo.com/tm-634-lantern-river
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="templatemo-634-style.css">
+<link rel="stylesheet" href="quizz.css?v=11">
+<style>
+  /* ===== مختبر كاد: نفس لغة التصميم، صفحة مادة تانية ===== */
+  .cad-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(120% 70% at 50% 12%, #2B2523 0%, #0C2026 42%, #050E14 100%)}
+  .cad-wrap{position:relative;z-index:2;width:min(900px,100%);margin:0 auto;
+    padding:calc(var(--bar) + 26px) clamp(16px,4vw,28px) 40px}
+  .cad-hero{text-align:right;margin-bottom:26px}
+  .cad-hero h1{font-family:var(--display);font-weight:400;color:var(--moon);
+    font-size:clamp(2rem,6.4vw,3.1rem);line-height:1.55;margin:6px 0 10px}
+  .cad-hero h1 em{font-style:normal;color:var(--amber-soft)}
+  .cad-hero p{color:var(--pearl);line-height:2;font-size:.98rem;max-width:60ch}
+  .cad-hero .lede{color:var(--muted)}
+
+  /* مبدّل المادة */
+  .subjects{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+  .subjects a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
+    border:1px solid var(--line-soft);font-size:.86rem;color:var(--pearl);
+    background:color-mix(in srgb,var(--night) 55%,transparent);transition:.2s}
+  .subjects a:hover{border-color:var(--line);transform:translateY(-1px)}
+  .subjects a.on{border-color:var(--amber);color:var(--ink);
+    background:linear-gradient(180deg,var(--amber-soft),var(--amber) 60%,var(--amber-deep));
+    box-shadow:0 6px 20px color-mix(in srgb,var(--amber-deep) 30%,transparent)}
+  .subjects a small{font-size:.72rem;opacity:.75}
+
+  /* كروت الأجزاء */
+  .set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0 26px}
+  .set-card{display:grid;gap:6px;text-align:right;padding:18px 18px 16px;border-radius:16px;cursor:pointer;
+    border:1px solid var(--line-soft);background:color-mix(in srgb,var(--night-2) 80%,transparent);
+    transition:border-color .2s,transform .25s var(--spring),box-shadow .3s}
+  .set-card:hover{border-color:var(--line);transform:translateY(-2px);
+    box-shadow:0 14px 34px -18px rgba(0,0,0,.8)}
+  .set-card b{font-size:1.06rem;color:var(--moon);font-weight:600}
+  .set-card small{font-size:.8rem;color:var(--muted)}
+  .set-card i{display:block;width:34px;height:2px;border-radius:2px;margin-bottom:4px;
+    background:linear-gradient(90deg,var(--amber-deep),var(--amber-soft))}
+  .set-card.all{border-color:color-mix(in srgb,var(--amber) 40%,transparent);
+    background:color-mix(in srgb,var(--amber) 10%,var(--night-2))}
+
+  .rule{padding:18px 20px;border-radius:16px;border:1px solid var(--line-soft);
+    background:color-mix(in srgb,var(--night-2) 70%,transparent);margin-bottom:26px}
+  .rule h2{font-family:var(--display);font-weight:400;font-size:1.25rem;color:var(--amber-soft);margin-bottom:8px}
+  .rule p{font-size:.92rem;line-height:2;color:var(--pearl)}
+  .rule b{color:var(--moon);font-weight:600}
+
+  /* الرسمة جوه السؤال */
+  .qz-fig{margin:0 0 16px}
+  .qz-fig[hidden]{display:none}
+  .qz-figa{display:block;width:fit-content;max-width:100%;margin:0 auto;
+    border-radius:14px;overflow:hidden;border:1px solid var(--line-soft);
+    background:#EDEDED;box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
+  .qz-fig img{display:block;width:auto;max-width:100%;max-height:40vh;object-fit:contain}
+  .qz-fighint{display:block;text-align:center;font-size:.72rem;color:var(--faint);margin-top:8px}
+  .qz-wfig img{width:auto;max-width:100%;max-height:200px;border-radius:10px;background:#EDEDED;margin-top:4px}
+  .qz-fb .why{display:block;white-space:pre-line;margin-top:12px;padding:12px 14px;border-radius:12px;
+    border:1px solid var(--line-soft);background:color-mix(in srgb,var(--night) 62%,transparent);
+    color:var(--pearl);font-size:.9rem;line-height:2}
+  .qz-w .why{white-space:pre-line;color:var(--muted);font-size:.86rem;line-height:1.95;margin-top:4px}
+  .cad-foot{position:relative;z-index:2;text-align:center;font-size:.78rem;color:var(--faint);
+    padding:8px 18px 34px;line-height:2}
+  .cad-foot a{color:var(--amber-text)}
+  @media (max-width:640px){
+    .cad-hero h1{font-size:clamp(1.9rem,8.6vw,2.5rem)}
+    .set-grid{grid-template-columns:1fr 1fr}
+    .set-card{padding:14px}
+    .qz-fig img{max-height:30vh}
+  }
+</style>
+</head>
+<body>
+<a class="sr" href="#sets">Skip to content</a>
+<div class="cad-bg" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="brand" href="index.html" aria-label="Quizz for shrouk، رجع للصفحة الرئيسية">
+    <svg viewBox="0 0 22 28" aria-hidden="true"><line x1="11" y1="0" x2="11" y2="4" stroke="#FFE082" stroke-width="1"/><rect x="6" y="4" width="10" height="2" rx="1" fill="#5C3B24"/><ellipse cx="11" cy="14" rx="9" ry="8.5" fill="#FFB300"/><ellipse cx="11" cy="14.5" rx="5" ry="6.5" fill="#FFE082" opacity=".75"/><path d="M4 14 Q11 9 18 14 M4 16 Q11 21 18 16" stroke="#FF8F00" stroke-width=".7" fill="none" opacity=".7"/><rect x="6" y="22" width="10" height="2" rx="1" fill="#5C3B24"/><line x1="11" y1="24" x2="11" y2="28" stroke="#E2553F" stroke-width="1.4"/></svg>
+    <div><b>Quizz for shrouk</b><span>مختبر كاد · مراجعة</span></div>
+  </a>
+</header>
+
+<main class="cad-wrap" id="top">
+  <section class="cad-hero">
+    <p class="tag">مختبر كاد · بنك أسئلة</p>
+    <h1>ارسمها في <em>أقل خطوات.</em></h1>
+    <p class="lede">٢٧ سؤال على الرسومات اللي في المعمل: كل رسمة بنسألك أقل عدد خطوات ترسمها بيهم في تاب <b>Sketch</b> وإيه هما الخطوات بالترتيب، ونوع تاني على صور أوامر سوليد وركس: الأمر بيعمل إيه وإمتى تستخدمه، ونوع تالت على التجميعات: تبدأ من أنهي جزء وليه.</p>
+  </section>
+
+  <nav class="subjects" aria-label="المواد">
+    <a href="index.html">ميكروبروسيسور <small>المادة الأولى</small></a>
+    <a class="on" href="cad.html" aria-current="page">مختبر كاد <small>المادة التانية</small></a>
+  </nav>
+
+  <section id="sets" aria-label="أجزاء مختبر كاد">
+    <div class="set-grid">
+      <button class="set-card all" type="button" data-mode="all">
+        <i></i><b>كل الأسئلة</b><small>٢٧ سؤال · كل الأجزاء</small>
+      </button>
+      <button class="set-card" type="button" data-mode="set" data-set="steps">
+        <i></i><b>خطوات الرسم</b><small>٨ أسئلة · أقل عدد خطوات</small>
+      </button>
+      <button class="set-card" type="button" data-mode="set" data-set="cmd">
+        <i></i><b>أوامر سوليد وركس</b><small>١٢ سؤال · الأمر ووظيفته</small>
+      </button>
+      <button class="set-card" type="button" data-mode="set" data-set="asm">
+        <i></i><b>التجميع (Assembly)</b><small>سؤالين · تبدأ من أنهي جزء</small>
+      </button>
+      <button class="set-card" type="button" data-mode="set" data-set="tf">
+        <i></i><b>صح / غلط</b><small>٥ جمل · مع التصحيح</small>
+      </button>
+    </div>
+  </section>
+
+  <section class="rule">
+    <h2>قاعدة العدّ</h2>
+    <p>الخطوة = <b>أمر واحد</b> في تاب Sketch. الأمر اللي يرسم أكتر من قطعة في مرة واحدة (<b>Rectangle</b>، <b>Offset Entities</b>، <b>Circular Pattern</b>، <b>Sketch Fillet</b> على أكتر من ركن) بيتحسب خطوة واحدة. الأبعاد والعلاقات والخطوط الإنشائية مش محسوبة في العدد.</p>
+    <p>في كل سؤال خطوات، الإجابة بتوريك الخطوات بالترتيب بأسماء الأوامر زي ما هي في البرنامج. ولو فيه طريقين بنفس العدد، الإجابة بتقول عليهم الاتنين.</p>
+  </section>
+
+  <footer class="cad-foot">
+    مختبر كاد · أسئلة من رسومات المعمل اللي بعتها محمد<br>
+    <a href="index.html">رجع لمادة الميكروبروسيسور</a>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toastText"></span></div>
+
+<div class="qz" id="quiz" role="dialog" aria-modal="true" aria-labelledby="qzSet" aria-hidden="true">
+  <div class="qz-card">
+    <div class="qz-top">
+      <button class="qz-x" id="qzClose" type="button" aria-label="اقفل الاختبار"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+      <div class="qz-meta"><span id="qzSet">مختبر كاد</span><span id="qzProg">١ / ١</span></div>
+    </div>
+    <div class="qz-bar"><i id="qzFill"></i></div>
+    <div class="qz-body" id="qzBody">
+      <div class="qz-fig" id="qzFig" hidden></div>
+      <p class="qz-q" id="qzQ"></p>
+      <div class="qz-opts" id="qzOpts"></div>
+      <p class="qz-fb" id="qzFb" aria-live="polite"></p>
+    </div>
+    <div class="qz-foot">
+      <button class="btn warm" id="qzNext" type="button" disabled>التالي
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="qz qz-result" id="qzResult" role="dialog" aria-modal="true" aria-labelledby="qzRTitle" aria-hidden="true">
+  <div class="qz-card">
+    <div class="qz-top">
+      <button class="qz-x" id="qzRClose" type="button" aria-label="اقفل"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+      <div class="qz-meta"><span>النتيجة</span><span id="qzRCount"></span></div>
+    </div>
+    <div class="qz-body qz-rbody">
+      <div class="qz-score">
+        <span class="qz-ring" id="qzRing"><b id="qzPct">٠٪</b></span>
+        <div><h3 id="qzRTitle">خلصت</h3><p id="qzRLine"></p></div>
+      </div>
+      <div class="qz-wrong" id="qzWrong"></div>
+    </div>
+    <div class="qz-foot qz-rfoot">
+      <button class="btn ghost" id="qzRetryWrong" type="button">راجع اللي غلطت فيه</button>
+      <button class="btn warm" id="qzRestart" type="button">من جديد
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script src="cad-data.js?v=1"></script>
+<script src="cad.js?v=1"></script>
+</body>
+</html>
